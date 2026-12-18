@@ -1,0 +1,134 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(620px, 100% - 2.5rem);
+  padding: 40px 0 72px;
+  text-align: center;
+}
+
+.about h1 {
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+
+/* Redaction: a bar covers each item, then slides away */
+.redact,
+.val {
+  position: relative;
+}
+
+.redact {
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+}
+
+.redact::after,
+.val::after {
+  content: "";
+  position: absolute;
+  inset: 3px -4px;
+  background: var(--border-muted);
+  border-radius: 3px;
+  pointer-events: none;
+  transform-origin: right;
+  transition: transform 0.7s var(--ease);
+  transition-delay: calc(0.3s + var(--i) * 0.28s);
+}
+
+.revealed .redact::after,
+.revealed .val::after { transform: scaleX(0); }
+
+/* "What this page can already see" */
+.panel {
+  width: 100%;
+  margin: 32px 0 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.panel h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-light);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.count { color: var(--text-muted); font-size: 0.75rem; }
+
+.group { padding: 6px 18px; }
+
+.group h3 {
+  margin: 0;
+  padding-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.group + .group { border-top: 1px solid var(--border-color); margin-top: 8px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--bg-secondary);
+}
+
+.group .row:last-child { border-bottom: 0; }
+.row dt { color: var(--text-muted); }
+
+.val {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+
+/* Combined fingerprint */
+.print {
+  padding: 18px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.print-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.print-val {
+  color: var(--warning);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.print-note {
+  margin-top: 10px;
+  color: var(--text-light);
+  font-size: 0.82rem;
+}
+
+.panel-note {
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}

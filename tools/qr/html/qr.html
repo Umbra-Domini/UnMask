@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002B36">
+  <title>QR code inspector | Unmask</title>
+  <meta name="description"
+    content="Decode a QR code image to see what link, Wi-Fi network, or text it hides before opening it. Runs in your browser, nothing is uploaded.">
+  <link rel="canonical" href="https://un-mask.netlify.app/tools/qr/html/qr.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unmask">
+  <meta property="og:title" content="QR code inspector | Unmask">
+  <meta property="og:description"
+    content="Decode a QR code image to see what link, Wi-Fi network, or text it hides before opening it. Runs in your browser, nothing is uploaded.">
+  <meta property="og:url" content="https://un-mask.netlify.app/tools/qr/html/qr.html">
+  <meta property="og:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unmask: privacy tools that run in your browser">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QR code inspector | Unmask">
+  <meta name="twitter:description"
+    content="Decode a QR code image to see what link, Wi-Fi network, or text it hides before opening it. Runs in your browser, nothing is uploaded.">
+  <meta name="twitter:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta name="twitter:image:alt" content="Unmask: privacy tools that run in your browser">
+  <link rel="icon" href="../../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../icons/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../css/base.css">
+  <link rel="stylesheet" href="../css/qr.css">
+  <script src="../../../js/shared.js" defer></script>
+  <script src="../js/qr-decode.js" defer></script>
+  <script src="../js/qr.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="../../../index.html" aria-label="Unmask home"><img class="logo-img"
+          src="../../../icons/logo-mark.svg" alt="" width="32" height="32">unmask</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../../index.html">Home</a>
+        <a href="../../../about.html">About</a>
+        <a href="../../../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap tool">
+    <a class="back-link" href="../../../index.html">All tools</a>
+    <h1>QR code inspector</h1>
+    <p class="lead">Drop or paste a QR code image to see what it hides without opening it. Nothing is uploaded.</p>
+
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept="image/*">
+      <span class="drop-title">Drop a QR code image here</span>
+      <span class="drop-sub">or click to choose one, or paste a screenshot (Ctrl+V). It never leaves your device.</span>
+    </label>
+
+    <p class="msg" id="msg" role="alert"></p>
+
+    <section id="result" hidden aria-label="Results">
+      <div class="qr-head">
+        <img id="preview" alt="Uploaded QR code">
+        <div>
+          <span class="kind-pill" id="kindPill"></span>
+          <h2 id="titleLine"></h2>
+          <p id="subLine"></p>
+        </div>
+      </div>
+
+      <p class="banner" id="verdict"></p>
+
+      <ul class="finds" id="finds"></ul>
+
+      <section class="mcard" aria-labelledby="payload-title">
+        <div class="mhead">
+          <h3 id="payload-title">Decoded content</h3>
+          <button class="copy" id="copyRaw" type="button">Copy</button>
+        </div>
+        <pre class="raw-pre" id="rawText"></pre>
+        <dl id="detailsList"></dl>
+      </section>
+
+      <div class="actions">
+        <a class="btn btn-solid" id="inspectLink" href="#" hidden>Inspect in Link inspector</a>
+        <button class="btn btn-ghost" id="another" type="button">Check another</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">&copy; <span id="year">2026</span> Unmask. Runs in your browser, nothing uploaded.</div>
+  </footer>
+
+</body>
+
+</html>

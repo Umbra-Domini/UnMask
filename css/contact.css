@@ -1,0 +1,193 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0 72px;
+}
+
+.contact h1 {
+  color: var(--text-primary);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.lead {
+  max-width: 44ch;
+  margin-top: 14px;
+  text-align: center;
+}
+
+form {
+  width: min(520px, 100%);
+  margin-top: 40px;
+}
+
+.field { margin-bottom: 22px; }
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font: inherit;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+textarea { min-height: 140px; resize: vertical; }
+
+input:hover,
+textarea:hover { border-color: var(--border-muted); }
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(95, 255, 191, 0.12);
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn:hover:not(:disabled) { background: var(--text-primary); color: var(--bg-surface); }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+.status { font-size: 0.85rem; }
+.status.ok { color: var(--success); }
+.status.err { color: var(--error); }
+
+/* Popup notification style */
+.status.popup {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0; /* Clears default paragraph margins */
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  z-index: 1000;
+  font-size: 0.9rem;
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+}
+.note {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* Field errors: open and close slowly. Tune the two times below. */
+:root {
+  --err-in: 0.7s;
+  --err-out: 0.6s;
+  --err-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.error-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--err-out) var(--err-ease);
+}
+
+.error-wrap.show {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--err-in) var(--err-ease);
+}
+
+.error-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.error {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--error);
+  border-radius: 6px;
+  color: var(--text-light);
+  font-size: 0.82rem;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--err-out) var(--err-ease), transform var(--err-out) var(--err-ease);
+}
+
+.error-wrap.show .error {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--err-in) var(--err-ease) 0.1s, transform var(--err-in) var(--err-ease);
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] { border-color: var(--error); }
+
+input[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(255, 95, 86, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error,
+  .error-wrap.show .error { transform: none; }
+}
+
+/* Direct contact details */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 40px;
+  width: min(520px, 100%);
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.details .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.details .label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.details a {
+  color: var(--text-primary);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+.details a:hover { border-bottom-color: var(--text-primary); }

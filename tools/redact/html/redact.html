@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002B36">
+  <title>Image redactor | Unmask</title>
+  <meta name="description"
+    content="Permanently black out or pixelate sensitive details in an image and download a clean copy with all metadata removed. Runs in your browser, nothing is uploaded.">
+  <link rel="canonical" href="https://un-mask.netlify.app/tools/redact/html/redact.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unmask">
+  <meta property="og:title" content="Image redactor | Unmask">
+  <meta property="og:description"
+    content="Permanently black out or pixelate sensitive details in an image and download a clean copy with all metadata removed. Runs in your browser.">
+  <meta property="og:url" content="https://un-mask.netlify.app/tools/redact/html/redact.html">
+  <meta property="og:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unmask: privacy tools that run in your browser">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image redactor | Unmask">
+  <meta name="twitter:description"
+    content="Permanently black out or pixelate sensitive details in an image and download a clean copy with all metadata removed. Runs in your browser.">
+  <meta name="twitter:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta name="twitter:image:alt" content="Unmask: privacy tools that run in your browser">
+  <link rel="icon" href="../../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../icons/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../css/base.css">
+  <link rel="stylesheet" href="../css/redact.css">
+  <script src="../../../js/shared.js" defer></script>
+  <script src="../js/redact.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="../../../index.html" aria-label="Unmask home"><img class="logo-img"
+          src="../../../icons/logo-mark.svg" alt="" width="32" height="32">unmask</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../../index.html">Home</a>
+        <a href="../../../about.html">About</a>
+        <a href="../../../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap tool">
+    <a class="back-link" href="../../../index.html">All tools</a>
+    <h1>Image redactor</h1>
+    <p class="lead">Draw boxes to permanently black out or pixelate sensitive details. Exports a clean copy with all
+      metadata stripped.</p>
+
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept="image/*">
+      <span class="drop-title">Drop an image here</span>
+      <span class="drop-sub">or click to choose one, or paste from your clipboard (Ctrl+V). It never leaves your
+        device.</span>
+    </label>
+    <p class="msg" id="msg" role="alert"></p>
+
+    <section id="workspace" hidden aria-label="Redaction editor">
+      <div class="toolbar">
+        <div class="tool-group" role="group" aria-label="Redaction style">
+          <button class="pill-btn" id="modeBlack" type="button" aria-pressed="true">Blackout</button>
+          <button class="pill-btn" id="modePixel" type="button" aria-pressed="false">Pixelate</button>
+        </div>
+        <div class="tool-group">
+          <button class="btn btn-ghost sm" id="undoBtn" type="button" disabled>Undo</button>
+          <button class="btn btn-ghost sm" id="resetBtn" type="button" disabled>Reset</button>
+        </div>
+      </div>
+
+      <p class="hint-line" id="hintLine">Click and drag over the image to cover sensitive areas.</p>
+
+      <div class="stage">
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <p class="banner">Saved files are re-encoded from pixels — redactions cannot be undone and EXIF/GPS metadata is
+        removed.</p>
+
+      <div class="actions">
+        <button class="btn btn-solid" id="savePng" type="button">Download clean PNG</button>
+        <button class="btn" id="saveJpg" type="button">Download clean JPEG</button>
+        <button class="btn btn-ghost" id="another" type="button">Choose another</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">&copy; <span id="year">2026</span> Unmask. Runs in your browser, nothing uploaded.</div>
+  </footer>
+
+</body>
+
+</html>

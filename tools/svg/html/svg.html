@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002B36">
+  <title>SVG inspector | Unmask</title>
+  <meta name="description"
+    content="Inspect .svg files for hidden scripts, event handlers, external tracking pixels, and metadata, then download a clean copy. Runs in your browser, nothing is uploaded.">
+  <link rel="canonical" href="https://un-mask.netlify.app/tools/svg/html/svg.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unmask">
+  <meta property="og:title" content="SVG inspector | Unmask">
+  <meta property="og:description"
+    content="Inspect .svg files for hidden scripts, event handlers, external tracking pixels, and metadata, then download a clean copy. Runs in your browser.">
+  <meta property="og:url" content="https://un-mask.netlify.app/tools/svg/html/svg.html">
+  <meta property="og:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unmask: privacy tools that run in your browser">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SVG inspector | Unmask">
+  <meta name="twitter:description"
+    content="Inspect .svg files for hidden scripts, event handlers, external tracking pixels, and metadata, then download a clean copy. Runs in your browser.">
+  <meta name="twitter:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta name="twitter:image:alt" content="Unmask: privacy tools that run in your browser">
+  <link rel="icon" href="../../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../icons/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../css/base.css">
+  <link rel="stylesheet" href="../css/svg.css">
+  <script src="../../../js/shared.js" defer></script>
+  <script src="../js/svg.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="../../../index.html" aria-label="Unmask home"><img class="logo-img"
+          src="../../../icons/logo-mark.svg" alt="" width="32" height="32">unmask</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../../index.html">Home</a>
+        <a href="../../../about.html">About</a>
+        <a href="../../../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap tool">
+    <a class="back-link" href="../../../index.html">All tools</a>
+    <h1>SVG inspector</h1>
+    <p class="lead">Check an SVG file for hidden scripts, tracking URLs, and metadata, then download a sanitized copy.
+      Nothing is uploaded.</p>
+
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept=".svg,image/svg+xml">
+      <span class="drop-title">Drop an SVG file here</span>
+      <span class="drop-sub">or click to choose one, or paste SVG code (Ctrl+V). Never executed on this page.</span>
+    </label>
+
+    <p class="tries">Try an example:
+      <button class="chip" type="button" data-ex="clean">Clean icon</button>
+      <button class="chip" type="button" data-ex="tracker">Tracker pixel SVG</button>
+      <button class="chip" type="button" data-ex="xss">Malicious XSS SVG</button>
+    </p>
+    <p class="msg" id="msg" role="alert"></p>
+
+    <section id="result" hidden aria-label="Results">
+      <div class="svg-head">
+        <img id="preview" alt="Sandboxed static preview of the SVG">
+        <div>
+          <h2 id="fname"></h2>
+          <p id="finfo"></p>
+        </div>
+      </div>
+
+      <p class="banner" id="verdict"></p>
+
+      <ul class="finds" id="finds"></ul>
+
+      <div class="cards two">
+        <section class="mcard" aria-labelledby="audit-title">
+          <h3 id="audit-title">Security &amp; privacy audit</h3>
+          <dl id="auditList"></dl>
+        </section>
+
+        <section class="mcard" aria-labelledby="meta-title">
+          <h3 id="meta-title">Metadata &amp; external URLs</h3>
+          <dl id="metaList"></dl>
+          <p class="empty-note" id="metaEmpty" hidden>None found.</p>
+        </section>
+      </div>
+
+      <details class="mcard raw" id="cleanBox">
+        <summary><span>Sanitized SVG source (<span id="cleanSize">0 B</span>)</span><button class="copy" id="copyClean"
+            type="button">Copy</button></summary>
+        <pre class="raw-pre" id="cleanSource"></pre>
+      </details>
+
+      <div class="actions">
+        <button class="btn btn-solid" id="downloadClean" type="button">Download clean SVG</button>
+        <button class="btn btn-ghost" id="another" type="button">Check another</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">&copy; <span id="year">2026</span> Unmask. Runs in your browser, nothing uploaded.</div>
+  </footer>
+
+</body>
+
+</html>

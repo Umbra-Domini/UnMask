@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002B36">
+    <title>Link inspector | Unmask</title>
+    <meta name="description"
+        content="Break a link apart and see where it really goes. Spots look-alike domains, hidden logins, redirects and tracking without opening the link. Runs in your browser.">
+    <link rel="canonical" href="https://un-mask.netlify.app/tools/links/html/links.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Unmask">
+    <meta property="og:title" content="Link inspector | Unmask">
+    <meta property="og:description"
+        content="Break a link apart and see where it really goes. Spots look-alike domains, hidden logins, redirects and tracking without opening the link. Runs in your browser.">
+    <meta property="og:url" content="https://un-mask.netlify.app/tools/links/html/links.html">
+    <meta property="og:image" content="https://un-mask.netlify.app/icons/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Unmask: privacy tools that run in your browser">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Link inspector | Unmask">
+    <meta name="twitter:description"
+        content="Break a link apart and see where it really goes. Spots look-alike domains, hidden logins, redirects and tracking without opening the link. Runs in your browser.">
+    <meta name="twitter:image" content="https://un-mask.netlify.app/icons/og.png">
+    <meta name="twitter:image:alt" content="Unmask: privacy tools that run in your browser">
+    <link rel="icon" href="../../../icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../../icons/favicon-48.png" sizes="48x48" type="image/png">
+    <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="../../../css/base.css">
+    <link rel="stylesheet" href="../css/links.css">
+    <script src="../../../js/shared.js" defer></script>
+    <script src="../js/links.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="logo" href="../../../index.html" aria-label="Unmask home"><img class="logo-img"
+                    src="../../../icons/logo-mark.svg" alt="" width="32" height="32">unmask</a>
+            <nav class="nav" aria-label="Main">
+                <a href="../../../index.html">Home</a>
+                <a href="../../../about.html">About</a>
+                <a href="../../../contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap tool">
+        <a class="back-link" href="../../../index.html">All tools</a>
+        <h1>Link inspector</h1>
+        <p class="lead">Paste a link, or the message it came in, to see where it really goes. The link is never opened.
+        </p>
+
+        <form class="entry" id="form" novalidate>
+            <label class="sr" for="url">Link to inspect</label>
+            <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+                placeholder="Paste a link or message here">
+            <button class="btn btn-solid" type="submit">Inspect</button>
+        </form>
+
+        <p class="tries">Try an example:
+            <button class="chip" type="button"
+                data-ex="https://www.paypal.com-account-verify.example/login?utm_source=mail">Fake PayPal</button>
+            <button class="chip" type="button" data-ex="https://secure.chase.com@login-update.example/verify">Hidden
+                @</button>
+            <button class="chip" type="button" data-ex="https://xn--pypal-4ve.example/signin">Look-alike letter</button>
+            <button class="chip" type="button"
+                data-ex="https://news.example/out?url=https%3A%2F%2Fpaypa1-login.example%2Fsignin&amp;utm_campaign=spring&amp;fbclid=abc123">Redirect
+                link</button>
+            <button class="chip" type="button" data-ex="https://www.paypaI.com/signin">Capital I trick</button>
+            <button class="chip" type="button" data-ex="https://faceb00k-login.example/verify">Zeros for o</button>
+            <button class="chip" type="button"
+                data-ex="URGENT: your CRA refund is waiting. Verify within 24 hours or your account will be suspended. Do not tell anyone. https://cra-refund-verify.example/login">Scam
+                text</button>
+            <button class="chip" type="button" data-ex="https://grabify.link/ABC123">IP logger</button>
+            <button class="chip" type="button"
+                data-ex="https://news.example/redirect/https://iplogger.org/1abc2d">Hidden IP logger</button>
+        </p>
+        <p class="msg" id="msg" role="alert"></p>
+
+        <section id="result" hidden aria-label="Results">
+            <p class="banner" id="verdict"></p>
+
+            <ul class="finds" id="blockFind"></ul>
+
+            <div class="dest">
+                <span class="dest-label">This link goes to</span>
+                <span class="dest-host" id="destHost"></span>
+                <span class="dest-url" id="destUrl"></span>
+            </div>
+
+            <section class="mcard letters-card" id="lettersBox" aria-labelledby="letters-title">
+                <h3 id="letters-title">Letter-by-letter check</h3>
+                <div class="letters" id="letters"></div>
+                <p class="letters-note" id="lettersNote"></p>
+                <ul class="legend" aria-label="Key">
+                    <li><i class="sw k-foreign"></i>Foreign letter</li>
+                    <li><i class="sw k-hidden"></i>Invisible or hidden</li>
+                    <li><i class="sw k-leet"></i>Number or symbol for a letter</li>
+                    <li><i class="sw k-ambig"></i>Can be misread</li>
+                </ul>
+            </section>
+
+            <ul class="finds" id="finds"></ul>
+
+            <div class="cards">
+                <section class="mcard" aria-labelledby="parts-title">
+                    <h3 id="parts-title">Link broken down</h3>
+                    <dl id="parts"></dl>
+                </section>
+
+                <section class="mcard" id="paramsBox" hidden aria-labelledby="params-title">
+                    <h3 id="params-title">Parameters</h3>
+                    <dl id="paramList"></dl>
+                </section>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-solid" id="copyClean" type="button" hidden>Copy link without tracking</button>
+                <button class="btn" id="copyDefang" type="button">Copy safe-to-share link</button>
+                <button class="btn btn-ghost" id="copyHost" type="button">Copy domain</button>
+                <button class="btn btn-ghost" id="clear" type="button">Check another</button>
+            </div>
+
+            <section class="online" id="online" hidden aria-labelledby="online-title">
+                <h3 id="online-title">Check online (optional)</h3>
+                <p class="online-lead">Everything above ran on your device. This extra check does not open the link on
+                    your device. Instead, a separate Unmask server, with no connection to you, opens the link for you.
+                    It follows any redirects, looks up the domain's age and checks the exact link against the live
+                    URLhaus blocklist. You never visit the link yourself.</p>
+                <button class="btn online-btn" id="onlineOpen" type="button" aria-expanded="false"
+                    aria-controls="onlineWarn"><span class="lbl">Check
+                        online</span></button>
+
+                <div class="online-warn" id="onlineWarn" inert>
+                    <div class="warn-in">
+                        <div class="warn-box">
+                            <strong>Before you continue</strong>
+                            <ul>
+                                <li>The link is sent to an Unmask server. Its domain is passed on to public lookup
+                                    services (domain registries and the abuse.ch URLhaus blocklist).</li>
+                                <li>The server visits the link to follow redirects. Whoever made the link may see a
+                                    visit from a cloud server, not from you. For a tracking link, that still counts as a
+                                    click. Your own IP address and details are not passed on to the link's site.</li>
+                                <li>The part of a link after a "?" can hold personal details, like your email. It is
+                                    left out unless you tick the box below.</li>
+                                <li>Unmask does not keep the links you check.</li>
+                            </ul>
+                            <label class="check">
+                                <input type="checkbox" id="onlineParams">
+                                <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16">
+                                        <path d="M3.5 8.5l3 3 6-7" />
+                                    </svg></span>
+                                <span>Also send the part after the "?"<small>Usually not needed. It can hold personal
+                                        details, so leave this off unless a check cannot follow the link without
+                                        it.</small></span>
+                            </label>
+                            <div class="actions">
+                                <button class="btn btn-solid" id="onlineGo" type="button">I understand, check
+                                    it</button>
+                                <button class="btn btn-ghost" id="onlineCancel" type="button">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="finds" id="onlineOut"></ul>
+            </section>
+
+            <p class="fine">This checks the text of the link, and its address against a list of known malware hosts kept
+                on your
+                device. It never opens the link, so it cannot see where a short link or redirect ends up, how old a site
+                is, or whether this exact link is listed.<span id="fineOnline" hidden> The optional online check above
+                    can.</span></p>
+        </section>
+
+        <details class="learn">
+            <summary>How scammers trick you</summary>
+            <ul class="learn-list">
+                <li class="d-foreign"><b>Foreign letters.</b> Other alphabets have letters that look just like English
+                    ones, like <code>apple.com</code> and <code>&#x430;pple.com</code>.</li>
+                <li class="d-leet"><b>Numbers for letters.</b> A zero in place of an "o", as in
+                    <code>faceb00k.com</code>.
+                </li>
+                <li class="d-ambig"><b>Look-alike pairs.</b> "rn" can pass for "m", as in <code>rnicrosoft.com</code>.
+                </li>
+                <li><b>Hidden tricks.</b> A name before an @ is ignored, so <code>paypal.com@evil.example</code> goes to
+                    evil.example.</li>
+                <li class="d-foreign"><b>Redirects and IP loggers.</b> Some links pass you on, or log your IP address
+                    when you open them.</li>
+                <li><b>Pressure.</b> Rushing, prizes, officials, gift cards and codes.</li>
+            </ul>
+            <p class="learn-rule">Not sure? Don't click. Type the company's address yourself.</p>
+        </details>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">&copy; <span id="year">2026</span> Unmask. Runs in your browser, nothing uploaded.</div>
+    </footer>
+
+</body>
+
+</html>

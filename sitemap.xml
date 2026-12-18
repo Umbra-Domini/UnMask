@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://un-mask.netlify.app/</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/metadata/html/metadata.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/links/html/links.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/hash/html/hash.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/headers/html/headers.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/qr/html/qr.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/redact/html/redact.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/password/html/password.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/text/html/text.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/clipboard/html/clipboard.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/tools/svg/html/svg.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/about.html</loc></url>
+  <url><loc>https://un-mask.netlify.app/contact.html</loc></url>
+</urlset>

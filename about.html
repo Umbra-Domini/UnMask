@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002B36">
+    <title>About | Unmask</title>
+    <meta name="description"
+        content="Unmask is a growing set of free privacy tools that run in your browser. See what your browser already reveals about you, with nothing uploaded.">
+    <link rel="canonical" href="https://un-mask.netlify.app/about.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Unmask">
+    <meta property="og:title" content="About | Unmask">
+    <meta property="og:description"
+        content="Unmask is a growing set of free privacy tools that run in your browser. See what your browser already reveals about you, with nothing uploaded.">
+    <meta property="og:url" content="https://un-mask.netlify.app/about.html">
+    <meta property="og:image" content="https://un-mask.netlify.app/icons/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Unmask: privacy tools that run in your browser">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About | Unmask">
+    <meta name="twitter:description"
+        content="Unmask is a growing set of free privacy tools that run in your browser. See what your browser already reveals about you, with nothing uploaded.">
+    <meta name="twitter:image" content="https://un-mask.netlify.app/icons/og.png">
+    <meta name="twitter:image:alt" content="Unmask: privacy tools that run in your browser">
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/about.css">
+    <noscript>
+        <style>
+            .redact::after,
+            .val::after {
+                display: none;
+            }
+        </style>
+    </noscript>
+    <script src="js/shared.js" defer></script>
+    <script src="js/about.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="logo" href="index.html" aria-label="Unmask home"><img class="logo-img" src="icons/logo-mark.svg"
+                    alt="" width="32" height="32">unmask</a>
+            <nav class="nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html" aria-current="page">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap about" id="about">
+        <h1>About</h1>
+
+        <p class="redact" style="--i:0">Unmask shows what your files, links, and emails give away.</p>
+        <p class="redact" style="--i:1">Every tool runs in your browser. Nothing you drop in or paste is uploaded or
+            stored.</p>
+        <p class="redact" style="--i:2">Don't take my word for it. Here is what this page can already see about you,
+            without asking.</p>
+
+        <section class="panel" aria-labelledby="panel-title">
+            <h2 id="panel-title"><span>What this page can already see</span><span class="count" id="count"></span></h2>
+
+            <div id="groups">
+                <noscript>
+                    <p class="panel-note">Turn on JavaScript to see this panel.</p>
+                </noscript>
+            </div>
+
+            <div class="print">
+                <span class="print-label">Combined fingerprint</span>
+                <span class="val print-val" id="v-print" style="--i:5.3">0000 0000 0000</span>
+                <p class="print-note">Put together, these details can recognize you across sites without a single
+                    cookie.</p>
+            </div>
+
+            <p class="panel-note">Read by your browser, shown only to you, and sent nowhere.</p>
+        </section>
+
+        <p class="redact" id="closing" style="--i:6.1">Open the Network tab and check. You won't find a request.</p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">&copy; <span id="year">2026</span> Unmask. Runs in your browser, nothing uploaded.</div>
+    </footer>
+
+</body>
+
+</html>

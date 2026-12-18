@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002B36">
+  <title>Hidden text unmasker | Unmask</title>
+  <meta name="description"
+    content="Detect invisible Unicode watermarks, zero-width canary traps, Tag-block smuggling, Bidi overrides, and look-alike homoglyphs in text. Runs in your browser.">
+  <link rel="canonical" href="https://un-mask.netlify.app/tools/text/html/text.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unmask">
+  <meta property="og:title" content="Hidden text unmasker | Unmask">
+  <meta property="og:description"
+    content="Detect invisible Unicode watermarks, zero-width canary traps, Tag-block smuggling, Bidi overrides, and look-alike homoglyphs in text. Runs in your browser.">
+  <meta property="og:url" content="https://un-mask.netlify.app/tools/text/html/text.html">
+  <meta property="og:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unmask: privacy tools that run in your browser">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hidden text unmasker | Unmask">
+  <meta name="twitter:description"
+    content="Detect invisible Unicode watermarks, zero-width canary traps, Tag-block smuggling, Bidi overrides, and look-alike homoglyphs in text. Runs in your browser.">
+  <meta name="twitter:image" content="https://un-mask.netlify.app/icons/og.png">
+  <meta name="twitter:image:alt" content="Unmask: privacy tools that run in your browser">
+  <link rel="icon" href="../../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../icons/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../../css/base.css">
+  <link rel="stylesheet" href="../css/text.css">
+  <script src="../../../js/shared.js" defer></script>
+  <script src="../js/text.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="../../../index.html" aria-label="Unmask home"><img class="logo-img"
+          src="../../../icons/logo-mark.svg" alt="" width="32" height="32">unmask</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../../index.html">Home</a>
+        <a href="../../../about.html">About</a>
+        <a href="../../../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap tool">
+    <a class="back-link" href="../../../index.html">All tools</a>
+    <h1>Hidden text unmasker</h1>
+    <p class="lead">Reveal invisible tracking watermarks, Tag-block smuggling, Bidi tricks, and look-alike letters.
+      Nothing is uploaded.</p>
+
+    <form class="entry-form" id="form" novalidate>
+      <label class="sr" for="txt">Text to inspect</label>
+      <textarea id="txt" class="txt-in" rows="5" spellcheck="false"
+        placeholder="Paste text, an email snippet, or copied AI output here..."></textarea>
+      <div class="form-bar">
+        <span class="hint">Real emoji sequences (like 👨‍👩‍👧) are preserved automatically.</span>
+        <button class="btn btn-solid" type="submit">Inspect</button>
+      </div>
+    </form>
+
+    <p class="tries">Try an example:
+      <button class="chip" type="button" data-ex="canary">Canary watermark</button>
+      <button class="chip" type="button" data-ex="tag">Hidden Tag message</button>
+      <button class="chip" type="button" data-ex="homoglyph">Look-alike letters</button>
+      <button class="chip" type="button" data-ex="bidi">Bidi filename trick</button>
+    </p>
+    <p class="msg" id="msg" role="alert"></p>
+
+    <section id="result" hidden aria-label="Results">
+      <p class="banner" id="verdict"></p>
+
+      <ul class="finds" id="finds"></ul>
+
+      <section class="mcard" aria-labelledby="map-title">
+        <div class="mhead">
+          <h3 id="map-title">Character-by-character view</h3>
+          <span class="count-note" id="charNote"></span>
+        </div>
+        <div class="annotated" id="annotated"></div>
+        <ul class="legend" aria-label="Key">
+          <li><i class="sw k-invis"></i>Invisible / zero-width</li>
+          <li><i class="sw k-tag"></i>Unicode Tag char</li>
+          <li><i class="sw k-bidi"></i>Direction override</li>
+          <li><i class="sw k-homo"></i>Foreign look-alike</li>
+        </ul>
+      </section>
+
+      <section class="mcard" id="decodedBox" hidden aria-labelledby="decoded-title">
+        <div class="mhead">
+          <h3 id="decoded-title">Decoded hidden payload</h3>
+          <button class="copy" id="copyDecoded" type="button">Copy</button>
+        </div>
+        <pre class="raw-pre" id="decodedText"></pre>
+      </section>
+
+      <div class="cards two">
+        <section class="mcard" aria-labelledby="stats-title">
+          <h3 id="stats-title">Summary</h3>
+          <dl id="statsList"></dl>
+        </section>
+
+        <section class="mcard" aria-labelledby="list-title">
+          <h3 id="list-title">Hidden characters found</h3>
+          <dl id="foundList"></dl>
+          <p class="empty-note" id="foundEmpty" hidden>None.</p>
+        </section>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-solid" id="copyClean" type="button">Copy clean text</button>
+        <button class="btn btn-ghost" id="copyReport" type="button">Copy report</button>
+        <button class="btn btn-ghost" id="clear" type="button">Check another</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">&copy; <span id="year">2026</span> Unmask. Runs in your browser, nothing uploaded.</div>
+  </footer>
+
+</body>
+
+</html>

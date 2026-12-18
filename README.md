@@ -1,11 +1,11 @@
 <div align="center">
   <img src="icons/logo-mark.svg" alt="Unmask logo" width="68" height="68">
-  <h1>unmask</h1>
+  <h1>UnMask</h1>
   <p><strong>Free privacy and security tools that run in your browser. Your files are never uploaded.</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/dependencies-zero-5FFFBF?style=flat-square&labelColor=002B36" alt="Zero dependencies">
-    <img src="https://img.shields.io/badge/execution-100%25%20client--side-27c93f?style=flat-square&labelColor=002B36" alt="100% client-side">
-    <img src="https://img.shields.io/badge/license-MIT-93A1A1?style=flat-square&labelColor=002B36" alt="MIT License">
+    <img src="https://img.shields.io/badge/dependencies-zero-5FFFBF?style=flat-square&labelColor=1F4E5F" alt="Zero dependencies">
+    <img src="https://img.shields.io/badge/execution-100%25%20client--side-27c93f?style=flat-square&labelColor=1F4E5F" alt="100% client-side">
+    <img src="https://img.shields.io/badge/license-MIT-93A1A1?style=flat-square&labelColor=1F4E5F" alt="MIT License">
   </p>
   <p>
     <a href="https://un-mask.netlify.app/">Live Demo</a> ·
